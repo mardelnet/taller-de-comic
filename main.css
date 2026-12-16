@@ -7,8 +7,8 @@
   src: url("assets/fonts/Nunito-VariableFont_wght.ttf") format("truetype");
 }
 @font-face {
-  font-family: "BiliBili";
-  src: url("assets/fonts/BiliBili-Regular.ttf") format("truetype");
+  font-family: "Jandle";
+  src: url("assets/fonts/jandle.ttf") format("truetype");
 }
 @view-transition {
 	navigation: auto;
@@ -37,7 +37,7 @@ footer {
             border-top: 1px solid #666;
         }
         .title {
-            font-family: "BiliBili", sans-serif;
+            font-family: "Jandle", sans-serif;
             font-size: 32px;
             display: block;
             margin-bottom: 16px;
@@ -85,7 +85,7 @@ iframe {
             padding: 0 16px;
         }
         h1 {
-            font-family: "BiliBili", sans-serif;
+            font-family: "Jandle", sans-serif;
             text-align: center;
             font-size: 100px;
             line-height: 1;
@@ -160,7 +160,7 @@ iframe {
         position: relative;
 
         h1 {
-            font-family: "BiliBili", sans-serif;
+            font-family: "Jandle", sans-serif;
             text-align: center;
             font-size: 60px;
             line-height: 40px;

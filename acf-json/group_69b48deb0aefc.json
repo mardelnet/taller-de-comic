@@ -1,101 +1,13 @@
 {
     "key": "group_69b48deb0aefc",
-    "title": "Datos del Cómic",
+    "title": "Ilustraciones",
     "fields": [
         {
-            "key": "field_69b48deb71f76",
-            "label": "Autor",
-            "name": "autor",
+            "key": "field_6b22995c68d63",
+            "label": "Galería de Trabajos",
+            "name": "galeria_de_trabajos",
             "aria-label": "",
-            "type": "text",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "50",
-                "class": "",
-                "id": ""
-            },
-            "default_value": "",
-            "maxlength": "",
-            "allow_in_bindings": 0,
-            "placeholder": "",
-            "prepend": "",
-            "append": ""
-        },
-        {
-            "key": "field_69b48df471f77",
-            "label": "Fecha de Publicación",
-            "name": "fecha_de_publicacion",
-            "aria-label": "",
-            "type": "date_picker",
-            "instructions": "",
-            "required": 1,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "50",
-                "class": "",
-                "id": ""
-            },
-            "display_format": "d\/m\/Y",
-            "return_format": "d\/m\/Y",
-            "first_day": 1,
-            "default_to_current_date": 0,
-            "allow_in_bindings": 0
-        },
-        {
-            "key": "field_69b48e0871f78",
-            "label": "Cómic en formato PDF",
-            "name": "comic_en_formato_pdf",
-            "aria-label": "",
-            "type": "file",
-            "instructions": "",
-            "required": 1,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "50",
-                "class": "",
-                "id": ""
-            },
-            "return_format": "url",
-            "library": "all",
-            "min_size": "",
-            "max_size": "",
-            "mime_types": "pdf",
-            "allow_in_bindings": 0
-        },
-        {
-            "key": "field_69b48e1d71f79",
-            "label": "Portada",
-            "name": "portada",
-            "aria-label": "",
-            "type": "image",
-            "instructions": "Formatos permitidos: JPG, PNG, GIF, SVG",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "50",
-                "class": "",
-                "id": ""
-            },
-            "return_format": "url",
-            "library": "all",
-            "min_width": "",
-            "min_height": "",
-            "min_size": "",
-            "max_width": "",
-            "max_height": "",
-            "max_size": "",
-            "mime_types": "jpg,jpeg,gif,png,svg",
-            "allow_in_bindings": 0,
-            "preview_size": "thumbnail"
-        },
-        {
-            "key": "field_69b58cc7ab60f",
-            "label": "Detalles",
-            "name": "detalles",
-            "aria-label": "",
-            "type": "wysiwyg",
+            "type": "repeater",
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
@@ -104,12 +16,69 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "",
-            "allow_in_bindings": 0,
-            "tabs": "all",
-            "toolbar": "full",
-            "media_upload": 0,
-            "delay": 0
+            "layout": "table",
+            "pagination": 0,
+            "min": 0,
+            "max": 0,
+            "collapsed": "",
+            "button_label": "Agregar Ilustración",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_6b22996768d64",
+                    "label": "Imagen",
+                    "name": "imagen",
+                    "aria-label": "",
+                    "type": "image",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "33",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "url",
+                    "library": "all",
+                    "min_width": "",
+                    "min_height": "",
+                    "min_size": "",
+                    "max_width": "",
+                    "max_height": "",
+                    "max_size": "",
+                    "mime_types": "",
+                    "allow_in_bindings": 0,
+                    "preview_size": "thumbnail",
+                    "parent_repeater": "field_6b22995c68d63"
+                },
+                {
+                    "key": "field_6b2298aa2a486",
+                    "label": "Tipo de Ilustración",
+                    "name": "tipo_de_ilustracion",
+                    "aria-label": "",
+                    "type": "taxonomy",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "66",
+                        "class": "",
+                        "id": ""
+                    },
+                    "taxonomy": "category",
+                    "add_term": 1,
+                    "save_terms": 1,
+                    "load_terms": 0,
+                    "return_format": "id",
+                    "field_type": "radio",
+                    "allow_null": 0,
+                    "allow_in_bindings": 0,
+                    "bidirectional": 0,
+                    "multiple": 0,
+                    "bidirectional_target": [],
+                    "parent_repeater": "field_6b22995c68d63"
+                }
+            ]
         }
     ],
     "location": [
@@ -145,5 +114,7 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1773872086
+    "enable_acf_abilities": 1,
+    "ai_description": "",
+    "modified": 1797430970
 }

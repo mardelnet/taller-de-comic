@@ -35,9 +35,9 @@ function rename_posts_to_articles() {
     global $menu;
     global $submenu;
 
-    $menu[5][0] = 'Cómics';
-    $submenu['edit.php'][5][0] = 'Cómics';
-    $submenu['edit.php'][10][0] = 'Agregar Cómic';
+    $menu[5][0] = 'Ilustraciones';
+    $submenu['edit.php'][5][0] = 'Ilustraciones';
+    $submenu['edit.php'][10][0] = 'Agregar Ilustración';
     $submenu['edit.php'][16][0] = 'Tags';
 }
 
@@ -46,19 +46,19 @@ function change_post_object_labels() {
 
     $labels = &$wp_post_types['post']->labels;
 
-    $labels->name = 'Cómics';
-    $labels->singular_name = 'Cómic';
-    $labels->add_new = 'Agregar Cómic';
-    $labels->add_new_item = 'Agregar Cómic';
-    $labels->edit_item = 'Editar Cómic';
-    $labels->new_item = 'Cómic';
-    $labels->view_item = 'Ver Cómic';
-    $labels->search_items = 'Buscar Cómics';
-    $labels->not_found = 'Cómic no encontrado';
-    $labels->not_found_in_trash = 'Cómic no encontrado';
-    $labels->all_items = 'Todos los Cómics';
-    $labels->menu_name = 'Cómics';
-    $labels->name_admin_bar = 'Cómic';
+    $labels->name = 'Ilustraciones';
+    $labels->singular_name = 'Ilustración';
+    $labels->add_new = 'Agregar Ilustración';
+    $labels->add_new_item = 'Agregar Ilustración';
+    $labels->edit_item = 'Editar Ilustración';
+    $labels->new_item = 'Ilustración';
+    $labels->view_item = 'Ver Ilustración';
+    $labels->search_items = 'Buscar Ilustraciones';
+    $labels->not_found = 'Ilustración no encontrada';
+    $labels->not_found_in_trash = 'Ilustración no encontrada';
+    $labels->all_items = 'Todas las Ilustraciones';
+    $labels->menu_name = 'Ilustraciones';
+    $labels->name_admin_bar = 'Ilustración';
 }
 
 function wpse_73561_keep_only_monsterinsights_widget() {
@@ -105,6 +105,8 @@ function modify_home_query($query) {
 }
 
 function custom_login_styles_inline() {
+    if (!function_exists('get_field')) {return;}
+
     $bg = get_field('image_de_portada', 'option');
 
     if ($bg) {

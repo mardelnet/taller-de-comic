@@ -49,6 +49,10 @@ footer {
             @media screen and (max-width: 768px) {
                 display: block;
             }
+            a {
+                color: #ddd;
+                text-decoration: underline;
+            }
             div {
                 flex: 1;
                 text-align: left;

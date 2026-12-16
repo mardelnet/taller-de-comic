@@ -1,3 +1,5 @@
+<?php if (!function_exists('get_field')) {return;} ?>
+
 <?php
 $paged = get_query_var('paged') ? get_query_var('paged') : 1;
 

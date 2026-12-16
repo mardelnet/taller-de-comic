@@ -1,4 +1,11 @@
 <?php
+if ( !is_admin() && !class_exists( 'ACF' ) ) {
+    echo 'This theme requires Advanced Custom Fields PRO.';
+    die;
+}
+
+if (!function_exists('get_field')) {return;}
+
 add_action('pre_get_posts', 'modify_home_query'); // Modificar la query de homepage. Evita que se rompa el paginador
 add_action('acf/init', 'add_new_options_page'); // Agregar página ACF Options
 add_action('wp_dashboard_setup', 'wpse_73561_keep_only_monsterinsights_widget', 999); // Quitar los widgets del Dashboard
@@ -7,7 +14,6 @@ add_action('admin_menu', 'rename_posts_to_articles'); // Renombrar "posts"
 add_action('load-index.php', 'disable_welcome_panel');
 add_action('admin_bar_menu', 'remove_admin_bar_items', 999);
 add_action('login_enqueue_scripts', 'custom_login_styles_inline'); // Agregar CSS al login
-
 add_filter('use_block_editor_for_post', '__return_false', 10); // Desactivar el editor Gutenberg
 add_filter( 'get_user_option_screen_layout_dashboard', 'wpse_4552_one_column_layout' ); // Una sola columna en Dashboard
 

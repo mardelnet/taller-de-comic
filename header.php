@@ -1,3 +1,5 @@
+<?php if (!function_exists('get_field')) {return;} ?>
+
 <?php
 $title = is_home() || is_front_page() ? get_field("titulo_del_sitio_web", "options") : get_the_title();
 $description = get_field("descripcion", "options");

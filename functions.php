@@ -6,6 +6,7 @@ if ( !is_admin() && !class_exists( 'ACF' ) ) {
 
 if (!function_exists('get_field')) {return;}
 
+add_action('wp_enqueue_scripts', 'enqueue_scripts');
 add_action('pre_get_posts', 'modify_home_query'); // Modificar la query de homepage. Evita que se rompa el paginador
 add_action('acf/init', 'add_new_options_page'); // Agregar página ACF Options
 add_action('wp_dashboard_setup', 'wpse_73561_keep_only_monsterinsights_widget', 999); // Quitar los widgets del Dashboard
@@ -16,6 +17,26 @@ add_action('admin_bar_menu', 'remove_admin_bar_items', 999);
 add_action('login_enqueue_scripts', 'custom_login_styles_inline'); // Agregar CSS al login
 add_filter('use_block_editor_for_post', '__return_false', 10); // Desactivar el editor Gutenberg
 add_filter( 'get_user_option_screen_layout_dashboard', 'wpse_4552_one_column_layout' ); // Una sola columna en Dashboard
+add_filter('render_block_core/image', 'get_full_image_dimension', 10, 2); // PhotoSwipe needs the full image dimensions up front
+
+function enqueue_scripts () {
+    wp_enqueue_style('photoswipe', get_theme_file_uri('assets/css/photoswipe.css'), [], null);
+    wp_enqueue_script_module('theme-lightbox', get_theme_file_uri('assets/js/lightbox.js'), [], '1.0');
+}
+
+function get_full_image_dimension ($html, $block) {
+    $attrs = $block['attrs'];
+    if (($attrs['linkDestination'] ?? '') !== 'media' || empty($attrs['id'])) {
+        return $html;
+    }
+    $full = wp_get_attachment_image_src($attrs['id'], 'full');
+    $tags = new WP_HTML_Tag_Processor($html);
+    if ($full && $tags->next_tag('a')) {
+        $tags->set_attribute('data-pswp-width', (string) $full[1]);
+        $tags->set_attribute('data-pswp-height', (string) $full[2]);
+    }
+    return $tags->get_updated_html();
+}
 
 function remove_admin_bar_items($wp_admin_bar) {
     $wp_admin_bar->remove_node('wp-logo');      // WordPress logo

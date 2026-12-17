@@ -4,9 +4,6 @@
 $args = [
     'post_type'      => 'post',
     'posts_per_page' => 4,
-    'meta_key'       => 'fecha_de_publicacion',
-    'orderby'        => 'meta_value',
-    'order'          => 'DESC',
     'post__not_in'   => [ get_the_ID() ],
 ];
 $query = new WP_Query($args);
@@ -19,27 +16,41 @@ $query = new WP_Query($args);
         <span>Inicio</span>
         <img src="<?php echo get_template_directory_uri() ;?>/assets/images/icon-home.png" />
     </a>
-    <header <?php if (get_field('portada')): ?>style="background-image: url(<?php echo get_field('portada'); ?>)" <?php endif; ?>>
+    <header style="background-image: url(<?php echo get_field('galeria')[0]['sizes']['large']; ?>)">
         <div class="overlay"></div>
         <div class="header-overlay"></div>
         <h1><?php echo esc_html( get_the_title() ); ?></h1>
     </header>
     <div class="container">
         <div class="last">
-            <span>Autor/a:</span>
-            <?php echo (!empty(get_field('autor'))) ? get_field('autor') : 'autor desconocido'; ?>
+            <span>Fecha de Publicación:</span>
+            <?php echo get_the_date(); ?>
         </div>
         <div class="comic">
-            <?php echo do_shortcode('[pdf-embedder url="' . get_field("comic_en_formato_pdf") .'"]') ?>
-            <a class="descargar" href="<?php echo esc_url( get_field("comic_en_formato_pdf") ); ?>">
-                Descargar
-            </a>
-            <div class="comic-data">
-                <span>Fecha de Publicación:</span> <?php echo get_field("fecha_de_publicacion"); ?>
-                <hr>
-                <span>Detalles:</span><br>
-                <?php echo get_field("detalles"); ?>
-            </div>
+            <?php $images = get_field('galeria'); if( $images ): ?>
+                <div class="wp-block-gallery">
+                    <?php foreach( $images as $image ): ?>
+                        <a 
+                            href="<?php echo esc_url($image['url']); ?>"
+                            data-pswp-width="<?php echo esc_html($image['sizes']['2048x2048-width']); ?>" 
+                            data-pswp-height="<?php echo esc_html($image['sizes']['2048x2048-height']); ?>" 
+                            target="_blank"
+                        >
+                            <img 
+                                src="<?php echo esc_url($image['sizes']['thumbnail']); ?>" 
+                                alt="Ilustración de <?php echo esc_html( get_the_title() ); ?>"
+                            >
+                        </a>
+
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
+            <?php if (get_field("info_adicional")): ?>
+                <div class="comic-data">
+                    <div class="comic-data-title">Información Adicional:</div>
+                    <?php echo get_field("info_adicional"); ?>
+                </div>
+            <?php endif; ?>
         </div>
     </div>
     <section>
@@ -51,10 +62,10 @@ $query = new WP_Query($args);
                             <div class="item">
                                 <div class="item-img">
                                     <div class="overlay"></div>
-                                    <img src="<?php echo get_field('portada'); ?>" />
+                                    <img src="<?php echo get_field('galeria')[0]['sizes']['medium']; ?>" />
                                 </div>
                                 <div class="item-author">
-                                    <?php echo (!empty(get_field('autor'))) ? get_field('autor') : 'autor desconocido'; ?>
+                                    <?php echo get_the_date(); ?>
                                 </div>
                                 <div class="item-title">
                                     <?php echo esc_html( get_the_title() ); ?>

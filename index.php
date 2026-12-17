@@ -7,9 +7,6 @@ $args = [
     'post_type'      => 'post',
     'posts_per_page' => 8,
     'paged'          => $paged,
-    'meta_key'       => 'fecha_de_publicacion',
-    'orderby'        => 'meta_value',
-    'order'          => 'DESC'
 ];
 
 $query = new WP_Query($args);
@@ -27,7 +24,7 @@ $query = new WP_Query($args);
         </a>
     </header>
     <div class="container">
-        <div class="last">
+        <div class="last last-home">
             últimos trabajos:
         </div>
         <div class="items-container">
@@ -37,10 +34,10 @@ $query = new WP_Query($args);
                         <div class="item">
                             <div class="item-img">
                                 <div class="overlay"></div>
-                                <img src="<?php echo get_field('portada'); ?>" />
+                                <img src="<?php echo get_field('galeria')[0]['sizes']['medium']; ?>" />
                             </div>
                             <div class="item-author">
-                                <?php echo (!empty(get_field('autor'))) ? get_field('autor') : 'autor desconocido'; ?>
+                                <?php echo get_the_date(); ?>
                             </div>
                             <div class="item-title">
                                 <?php echo esc_html( get_the_title() ); ?>

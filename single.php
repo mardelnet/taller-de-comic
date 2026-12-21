@@ -34,11 +34,12 @@ $query = new WP_Query($args);
                             href="<?php echo esc_url($image['url']); ?>"
                             data-pswp-width="<?php echo esc_html($image['sizes']['2048x2048-width']); ?>" 
                             data-pswp-height="<?php echo esc_html($image['sizes']['2048x2048-height']); ?>" 
+                            data-pswp-caption="<?php echo $image['caption'] ? 'Ilustración de ' . $image['caption'] : ''; ?>"
                             target="_blank"
                         >
                             <img 
                                 src="<?php echo esc_url($image['sizes']['thumbnail']); ?>" 
-                                alt="Ilustración de <?php echo esc_html( get_the_title() ); ?>"
+                                alt="<?php echo $image['caption'] ? 'Ilustración de ' . $image['caption'] : ''; ?>"
                             >
                         </a>
 

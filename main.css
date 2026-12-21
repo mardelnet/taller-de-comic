@@ -373,3 +373,14 @@ iframe {
         color: #666;
     }
 }
+.pswp__custom-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 1rem 1.5rem;
+  text-align: center;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.6);
+  font-size: 1rem;
+}

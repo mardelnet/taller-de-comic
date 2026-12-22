@@ -1,12 +1,12 @@
-<?php if (!function_exists('get_field')) {return;} ?>
+<?php 
+if (!function_exists('get_field')) {return;} 
+$portada = get_field("image_de_portada", "options");
+?>
 
 <?php
-$paged = get_query_var('paged') ? get_query_var('paged') : 1;
-
 $args = [
     'post_type'      => 'post',
-    'posts_per_page' => 8,
-    'paged'          => $paged,
+    'posts_per_page' => -1,
 ];
 
 $query = new WP_Query($args);
@@ -15,7 +15,7 @@ $query = new WP_Query($args);
 <?php get_header(); ?>
 
 <main id="index">
-    <header style="background-image: url(<?php echo get_field("image_de_portada", "options"); ?>);">
+    <header style="background-image: url(<?php echo $portada; ?>);">
         <div class="overlay"></div>
         <div class="header-overlay"></div>
         <a href="/" target="_self">
@@ -25,7 +25,7 @@ $query = new WP_Query($args);
     </header>
     <div class="container">
         <div class="last last-home">
-            últimos trabajos:
+            modalidades de trabajo:
         </div>
         <div class="items-container">
             <?php if ($query->have_posts()) : ?>
@@ -33,11 +33,7 @@ $query = new WP_Query($args);
                     <a href="<?php the_permalink(); ?>" target="_self">
                         <div class="item">
                             <div class="item-img">
-                                <div class="overlay"></div>
-                                <img src="<?php echo get_field('galeria')[0]['sizes']['medium']; ?>" />
-                            </div>
-                            <div class="item-author">
-                                <?php echo get_the_date(); ?>
+                                <img src="<?php echo get_field('galeria')[0]['sizes']['medium'] ?? $portada; ?>" />
                             </div>
                             <div class="item-title">
                                 <?php echo esc_html( get_the_title() ); ?>
@@ -46,14 +42,6 @@ $query = new WP_Query($args);
                     </a>
                 <?php endwhile; ?>
             <?php endif; ?>
-        </div>
-        <div class="pagination">
-            <?php
-            echo paginate_links([
-                'total'   => $query->max_num_pages,
-                'current' => $paged,
-            ]);
-            ?>
         </div>
         <?php wp_reset_postdata(); ?>
     </div>

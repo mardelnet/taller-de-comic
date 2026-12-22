@@ -1,3 +1,5 @@
+<?php if (!function_exists('get_field')) {return;} ?>
+
     <footer>
       <div class="container">
         <a class="title" href="/" target="_self">
@@ -16,7 +18,6 @@
             <div><?php echo get_field("pie_de_pagina_col_3", "options"); ?></div>
           <?php endif; ?>
         </div>
-        <?php echo do_shortcode('[addtoany]'); ?>
       </div>
     </footer>
     <?php wp_footer(); ?>
